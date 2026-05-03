@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOMENTOS CON EL AMOR DE MI VIDA</title>
+  <link href="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/css/lightbox.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1rem;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('imagenes/background.jpg') center/cover no-repeat;
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.5rem;
+      color: #ddd;
+      font-weight: 300;
+    }
+
+    nav {
+      background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(40,40,40,0.95) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-item {
+      position: relative;
+      padding: 0.8rem 1.5rem;
+    }
+
+    .nav-item a {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-item a::before {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #ab47bc, #7b1fa2);
+      transition: width 0.4s ease;
+    }
+
+    .nav-item a:hover {
+      color: #ffffff;
+    }
+
+    .nav-item a:hover::before {
+      width: 100%;
+    }
+
+    .nav-item.active a {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-item.active a::before {
+      width: 100%;
+    }
+
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(171, 71, 188, 0.1) 0%, rgba(123, 31, 162, 0.1) 100%);
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+    }
+
+    .nav-item:hover::after {
+      opacity: 1;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 3rem;
+      font-size: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+      display: inline-block;
+    }
+
+    section h2::after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      bottom: -10px;
+      left: 25%;
+      background: linear-gradient(90deg, #ab47bc, #7b1fa2);
+      border-radius: 3px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery a img {
+      width: 100%;
+      height: 250px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gallery a:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(171, 71, 188, 0.4);
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-btn i {
+      margin-right: 8px;
+      font-size: 1.2rem;
+    }
+
+    .instagram-btn {
+      background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+      color: white;
+    }
+
+    .email-btn {
+      background: linear-gradient(45deg, #D44638, #E94E4B);
+      color: white;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(45deg, #25D366, #128C7E);
+      color: white;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(40,40,40,0.95) 100%);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer p {
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    #pause-button {
+      display: none;
+      margin: 1rem auto;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      background: linear-gradient(90deg, #ab47bc, #7b1fa2);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(171, 71, 188, 0.3);
+    }
+
+    #pause-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(171, 71, 188, 0.4);
+    }
+
+    #pauseBtn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 9999;
+      padding: 12px 24px;
+      font-size: 16px;
+      background: linear-gradient(90deg, #f06292, #e91e63);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    #pauseBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      transform: rotate(45deg);
+      animation: float 5s linear infinite, spin 2s linear infinite, fadeOut 5s ease-out forwards;
+      box-shadow: 0 0 20px #ff4081;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #ff4081;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(360deg) scale(1.2); }
+    }
+
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(171, 71, 188, 0.3);
+      border-radius: 50%;
+      border-top-color: #ab47bc;
+      animation: spin 1s ease-in-out infinite;
+      margin: 0 auto 20px;
+    }
+
+    .loader-text {
+      color: #fff;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader">
+  <div class="loader-content">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Cargando momentos especiales...</div>
+  </div>
+</div>
+
+<button id="pauseBtn">⏸️ Pausar Música</button>
+<audio id="bgMusic" autoplay loop>
+  <source src="lucii., slowli - did i tell u that i miss u - Instrumental Slowed.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<audio id="bg-music" loop>
+  <source src="lucii., slowli - did i tell u that i miss u - Instrumental Slowed.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<button id="pause-button" onclick="pauseMusic()">⏸️ Pausar Música</button>
+
+<header>
+  <h1>Momentos Especiales Con El Amor De Mi Vida</h1>
+  <p>Un recorrido por nuestros recuerdos más preciados</p>
+</header>
+
+<nav>
+  <div class="nav-container">
+    <div class="nav-item active">
+      <a href="#lugares">Lugares</a>
+    </div>
+    <div class="nav-item">
+      <a href="#momentos">Momentos</a>
+    </div>
+    <div class="nav-item">
+      <a href="#selfies">Selfies</a>
+    </div>
+    <div class="nav-item">
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<section id="lugares">
+  <h2>Lugares</h2>
+  <div class="gallery">
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.22 PM.jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.22 PM.jpeg" alt="Lugar 1"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM (1).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM (1).jpeg" alt="Lugar 2"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM.jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM.jpeg" alt="Lugar 3"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM.jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM.jpeg" alt="Lugar 4"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (2).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (2).jpeg" alt="Lugar 5"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (3).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (3).jpeg" alt="Lugar 6"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (4).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (4).jpeg" alt="Lugar 7"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (5).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (5).jpeg" alt="Lugar 8"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (6).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (6).jpeg" alt="Lugar 9"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (7).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM (7).jpeg" alt="Lugar 10"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM.jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.54.56 AM.jpeg" alt="Lugar 11"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (1).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (1).jpeg" alt="Lugar 12"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (2).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (2).jpeg" alt="Lugar 13"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (3).jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM (3).jpeg" alt="Lugar 14"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM.jpeg" data-lightbox="lugares"><img src="imagenes/WhatsApp Image 2025-05-29 at 11.56.27 AM.jpeg" alt="Lugar 15"></a>
+  </div>
+</section>
+
+<section id="momentos">
+  <h2>Momentos Especiales</h2>
+  <div class="gallery">
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM (2).jpeg" alt="Momento 1"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.23 PM.jpeg" alt="Momento 2"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.18 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.18 PM.jpeg" alt="Momento 3"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (1).jpeg" alt="Momento 4"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (2).jpeg" alt="Momento 5"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (3).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (3).jpeg" alt="Momento 6"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (4).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (4).jpeg" alt="Momento 7"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (5).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (5).jpeg" alt="Momento 8"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (6).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (6).jpeg" alt="Momento 9"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (7).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.19 PM (7).jpeg" alt="Momento 10"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (1).jpeg" alt="Momento 11"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (2).jpeg" alt="Momento 12"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (3).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (3).jpeg" alt="Momento 13"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (5).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (5).jpeg" alt="Momento 14"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (6).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM (6).jpeg" alt="Momento 15"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.20 PM.jpeg" alt="Momento 16"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (1).jpeg" alt="Momento 17"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (2).jpeg" alt="Momento 18"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (3).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (3).jpeg" alt="Momento 19"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (4).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM (4).jpeg" alt="Momento 20"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-05-29 at 12.54.21 PM.jpeg" alt="Momento 21"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.38 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.38 PM (1).jpeg" alt="Momento 22"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.38 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.38 PM.jpeg" alt="Momento 23"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (1).jpeg" alt="Momento 24"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (2).jpeg" alt="Momento 25"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (3).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (3).jpeg" alt="Momento 26"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (4).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM (4).jpeg" alt="Momento 27"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-02 at 9.06.39 PM.jpeg" alt="Momento 28"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.02 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.02 PM (1).jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.02 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.02 PM.jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.04 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.04 PM (1).jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.04 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.04 PM.jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.05 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.05 PM.jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.09 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.09 PM.jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.12 PM (1).jpeg" data-lightbox="Momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.12 PM (1).jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.12 PM.jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.12 PM.jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.13 PM (1).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.13 PM (1).jpeg" alt="Momento"></a>
+    <a href="imagenes/WhatsApp Image 2025-06-18 at 12.22.13 PM (2).jpeg" data-lightbox="momentos"><img src="imagenes/WhatsApp Image 2025-06-18 at 12.22.13 PM (2).jpeg" alt="Momento"></a>
+  </div>
+</section>
+
+<section id="selfies">
+  <h2>Selfies Juntos</h2>
+  <div class="gallery">
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.25 PM.jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.25 PM.jpeg" alt="Selfie 1"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (1).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (1).jpeg" alt="Selfie 2"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (2).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (2).jpeg" alt="Selfie 3"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (3).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (3).jpeg" alt="Selfie 4"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (4).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (4).jpeg" alt="Selfie 5"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (5).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-26 at 12.09.26 PM (5).jpeg" alt="Selfie 6"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.54 PM (1).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.54 PM (1).jpeg" alt="Selfie 7"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.54 PM.jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.54 PM.jpeg" alt="Selfie 8"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (1).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (1).jpeg" alt="Selfie 9"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (2).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (2).jpeg" alt="Selfie 10"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (3).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (3).jpeg" alt="Selfie 11"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (4).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (4).jpeg" alt="Selfie 12"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (5).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (5).jpeg" alt="Selfie 13"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (6).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM (6).jpeg" alt="Selfie 14"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM.jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.55 PM.jpeg" alt="Selfie 15"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (1).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (1).jpeg" alt="Selfie 16"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (2).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (2).jpeg" alt="Selfie 17"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (3).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (3).jpeg" alt="Selfie 18"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (4).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (4).jpeg" alt="Selfie 19"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (5).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (5).jpeg" alt="Selfie 20"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (6).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.56 PM (6).jpeg" alt="Selfie 21"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.57 PM (1).jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.57 PM (1).jpeg" alt="Selfie 22"></a>
+    <a href="imagenes/WhatsApp Image 2025-05-27 at 3.31.57 PM.jpeg" data-lightbox="selfies"><img src="imagenes/WhatsApp Image 2025-05-27 at 3.31.57 PM.jpeg" alt="Selfie 23"></a>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="contact-buttons">
+    <a href="https://www.instagram.com/lk._.ea._.012/" target="_blank" class="contact-btn instagram-btn">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+    <a href="mailto:orleonardo69@gmail.com?subject=Mensaje%20desde%20tu%20página%20de%20momentos" class="contact-btn email-btn">
+      <i class="fas fa-envelope"></i> Email
+    </a>
+    <a href="https://wa.me/+525624414717?text=Hola%20quiero%20contactarte" target="_blank" class="contact-btn whatsapp-btn">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/js/lightbox-plus-jquery.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+  // Efecto de carga
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.querySelector('.loader').style.opacity = '0';
+      setTimeout(function() {
+        document.querySelector('.loader').style.display = 'none';
+      }, 500);
+    }, 1500);
+  });
+
+  // Control de música
+  const audio = document.getElementById('bgMusic');
+  const pauseBtn = document.getElementById('pauseBtn');
+  let paused = false;
+  
+  pauseBtn.addEventListener('click', () => {
+    if (paused) {
+      audio.play();
+      pauseBtn.textContent = "⏸️ Pausar Música";
+      pauseBtn.style.background = "linear-gradient(90deg, #f06292, #e91e63)";
+    } else {
+      audio.pause();
+      pauseBtn.textContent = "▶️ Reanudar Música";
+      pauseBtn.style.background = "linear-gradient(90deg, #4CAF50, #2E7D32)";
+    }
+    paused = !paused;
+  });
+
+  // Corazones flotantes
+  function createHeart(x, y, size = 20, speed = 5000) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+    heart.style.animationDuration = `${speed}ms`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), speed);
+  }
+
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 5; i++) {
+      const offsetX = (Math.random() - 0.5) * 100;
+      const offsetY = (Math.random() - 0.5) * 100;
+      createHeart(e.clientX + offsetX, e.clientY + offsetY, 20 + Math.random() * 10, 3000 + Math.random() * 2000);
+    }
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (Math.random() < 0.05) {
+      createHeart(e.clientX, e.clientY, 10 + Math.random() * 10, 2000 + Math.random() * 2000);
+    }
+  });
+
+  setInterval(() => {
+    const x = Math.random() * window.innerWidth;
+    createHeart(x, window.innerHeight, 15 + Math.random() * 15, 5000 + Math.random() * 2000);
+  }, 300);
+
+  // Navegación activa al hacer scroll
+  const sections = document.querySelectorAll('section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      
+      if (pageYOffset >= (sectionTop - 300)) {
+        current = section.getAttribute('id');
+      }
+    });
+    
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.querySelector('a').getAttribute('href') === `#${current}`) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // Reproducir música automáticamente al cargar la página
+  window.onload = function() {
+    var music = document.getElementById('bg-music');
+    music.play();
+    document.getElementById('pause-button').style.display = 'block';
+  };
+
+  function pauseMusic() {
+    var music = document.getElementById('bg-music');
+    music.pause();
+    document.getElementById('pause-button').style.display = 'none';
+  }
+</script>
+</body>
+</html>
